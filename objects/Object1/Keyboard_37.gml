@@ -1,1 +1,5 @@
-print(hola mundo)
+velocidad  = 12;
+
+x = x - velocidad;
+
+
