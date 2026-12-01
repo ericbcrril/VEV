@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"VEV",
-    "path":"VEV.yyp",
+    "name":"Tiles_Graybox",
+    "path":"folders/Tilesets/Tiles_Graybox.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
