@@ -1,3 +1,8 @@
+if (is_dead) 
+{
+    exit;
+}
+
 ability_equipped_pressed = keyboard_check_pressed(ord("Q"));
 special_ability_pressed = keyboard_check_pressed(ord("E"));
 
@@ -505,3 +510,29 @@ if (motion_state == "falling") {
 if (facing != 0) {
     image_xscale = -facing * abs(image_xscale);
 }
+
+//===================================================================
+//Detonar Enemigos
+var touched_enemy = instance_place(x, y, enemy_1);
+
+if (touched_enemy != noone && !touched_enemy.is_dead) 
+{
+    if (move_y > 0 && bbox_bottom <= touched_enemy.bbox_top + 12) 
+    {
+        touched_enemy.is_dead = true;
+        touched_enemy.sprite_index = Enemy1Dead;
+        
+        move_y = motion_tuning.jump_speed * 0.7;
+        motion_state = "jumping";
+        air_jumps_left = motion_tuning.max_air_jumps;
+    }
+	
+    else
+    {
+        is_dead = true;
+        sprite_index = Player1Dead;
+        move_x = 0;
+        move_y = 0;
+    }
+}
+//===================================================================
