@@ -64,3 +64,5 @@ find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pus
 
     return noone;
 };
+
+is_dead = false;
