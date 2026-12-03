@@ -53,12 +53,12 @@ if (_crossed_left) {
 } else {
     if (bbox_bottom <= other.bbox_top || bbox_top >= other.bbox_bottom) exit;
 
-    if (move_x > 0) {
+    var _player_center_x = (_previous_left + _previous_right) * 0.5;
+    var _other_center_x = (other.bbox_left + other.bbox_right) * 0.5;
+    if (_player_center_x <= _other_center_x) {
         x = other.bbox_left - (bbox_right - x);
-    } else if (move_x < 0) {
-        x = other.bbox_right - (bbox_left - x);
     } else {
-        exit;
+        x = other.bbox_right - (bbox_left - x);
     }
     move_x = 0;
 }

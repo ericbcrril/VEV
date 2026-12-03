@@ -331,7 +331,11 @@ while (_horizontal_remaining > 0) {
     }
 
     if (_horizontal_collision != noone) {
-        if (_horizontal_direction > 0) {
+        var _player_center_x = (bbox_left + bbox_right) * 0.5;
+        var _collision_center_x = (
+            _horizontal_collision.bbox_left + _horizontal_collision.bbox_right
+        ) * 0.5;
+        if (_player_center_x <= _collision_center_x) {
             x = _horizontal_collision.bbox_left - (bbox_right - x);
         } else {
             x = _horizontal_collision.bbox_right - (bbox_left - x);
@@ -346,6 +350,7 @@ while (_horizontal_remaining > 0) {
 
 // Colision vertical en pasos de un pixel.
 var _previous_bottom = bbox_bottom;
+var _previous_top = bbox_top;
 var _vertical_direction = sign(move_y);
 var _vertical_remaining = abs(move_y);
 while (_vertical_remaining > 0) {
@@ -360,7 +365,7 @@ while (_vertical_remaining > 0) {
         if (!_vertical_candidate.blocks_movement) continue;
 
         if (_vertical_direction > 0
-            && _previous_bottom > _vertical_candidate.bbox_top) {
+            && _previous_top >= _vertical_candidate.bbox_bottom) {
             continue;
         }
         if (_vertical_direction < 0
@@ -371,7 +376,7 @@ while (_vertical_remaining > 0) {
         var _passes_one_way = _vertical_candidate.one_way
             && (_vertical_direction < 0
                 || drop_through_timer > 0
-                || _previous_bottom > _vertical_candidate.bbox_top);
+                || _previous_top >= _vertical_candidate.bbox_bottom);
         if (_passes_one_way) continue;
 
         if (place_meeting(x, y + _vertical_step, _vertical_candidate)) {
