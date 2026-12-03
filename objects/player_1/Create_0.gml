@@ -14,7 +14,7 @@ motion_tuning = {
     terminal_velocity: 8, // Velocidad máxima de caída
     jump_speed: -9.2, // Velocidad inicial del salto
     jump_cut: 0.50, // Factor de reducción de velocidad al soltar el salto
-    coyote_frames: 5, // Frames de tiempo para permitir saltos en el aire
+    coyote_frames: 6, // Frames de tiempo para permitir saltos en el aire
     jump_buffer_frames: 5,
     drop_through_frames: 8,
     max_air_jumps: 1,
