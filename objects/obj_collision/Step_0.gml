@@ -13,10 +13,10 @@ var _remaining = abs(vertical_speed);
 while (_remaining > 0) {
     var _step = min(_remaining, 1) * _direction;
     var _platform = noone;
-    var _collision_count = instance_number(collision_object);
+    var _collision_count = instance_number(obj_collision);
 
     for (var _i = 0; _i < _collision_count; _i++) {
-        var _candidate = instance_find(collision_object, _i);
+        var _candidate = instance_find(obj_collision, _i);
         if (_candidate == id || !_candidate.blocks_movement) continue;
         if (!place_meeting(x, y + _step, _candidate)) continue;
 

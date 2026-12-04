@@ -194,7 +194,7 @@ if (_pushable_in_front != noone && _push_requested) {
     var _chain_ids = array_create(1, _pushable_in_front);
     var _chain_weight = max(_pushable_in_front.weight, 0.1);
     var _front_box = _pushable_in_front;
-    var _pushable_count = instance_number(collision_object);
+    var _pushable_count = instance_number(obj_collision);
     var _find_next_box = true;
 
     while (_find_next_box) {
@@ -203,7 +203,7 @@ if (_pushable_in_front != noone && _push_requested) {
         var _next_gap = 1000000000;
 
         for (var _i = 0; _i < _pushable_count; _i++) {
-            var _candidate = instance_find(collision_object, _i);
+            var _candidate = instance_find(obj_collision, _i);
             if (_candidate == _front_box) continue;
             if (!_candidate.can_push) continue;
 
@@ -264,10 +264,10 @@ if (_pushable_in_front != noone && _push_requested) {
                     var _check_step = min(_remaining, 1) * sign(_push_distance);
                     _check_x += _check_step;
 
-                    var _collision_count = instance_number(collision_object);
+                    var _collision_count = instance_number(obj_collision);
                     var _movement_blocked = false;
                     for (var _collision_index = 0; _collision_index < _collision_count; _collision_index++) {
-                        var _candidate = instance_find(collision_object, _collision_index);
+                        var _candidate = instance_find(obj_collision, _collision_index);
                         if (_candidate == id || !_candidate.blocks_movement) continue;
                         if (place_meeting(_check_x, y, _candidate)) {
                             _movement_blocked = true;
@@ -317,12 +317,12 @@ var _horizontal_remaining = abs(move_x);
 while (_horizontal_remaining > 0) {
     var _horizontal_step = min(_horizontal_remaining, 1) * _horizontal_direction;
     var _horizontal_collision = noone;
-    var _horizontal_collision_count = instance_number(collision_object);
+    var _horizontal_collision_count = instance_number(obj_collision);
 
     for (var _horizontal_collision_index = 0;
         _horizontal_collision_index < _horizontal_collision_count;
         _horizontal_collision_index++) {
-        var _horizontal_candidate = instance_find(collision_object, _horizontal_collision_index);
+        var _horizontal_candidate = instance_find(obj_collision, _horizontal_collision_index);
         if (!_horizontal_candidate.blocks_movement || _horizontal_candidate.one_way) continue;
         if (bbox_bottom <= _horizontal_candidate.bbox_top
             || bbox_top >= _horizontal_candidate.bbox_bottom) {
@@ -361,12 +361,12 @@ var _vertical_remaining = abs(move_y);
 while (_vertical_remaining > 0) {
     var _vertical_step = min(_vertical_remaining, 1) * _vertical_direction;
     var _vertical_platform = noone;
-    var _vertical_collision_count = instance_number(collision_object);
+    var _vertical_collision_count = instance_number(obj_collision);
 
     for (var _vertical_collision_index = 0;
         _vertical_collision_index < _vertical_collision_count;
         _vertical_collision_index++) {
-        var _vertical_candidate = instance_find(collision_object, _vertical_collision_index);
+        var _vertical_candidate = instance_find(obj_collision, _vertical_collision_index);
         if (!_vertical_candidate.blocks_movement) continue;
 
         if (_vertical_direction > 0
@@ -518,7 +518,7 @@ if (facing != 0) {
 
 //===================================================================
 //Detonar Enemigos
-var touched_enemy = instance_place(x, y, crab);
+var touched_enemy = instance_place(x, y, obj_crab);
 
 if (touched_enemy != noone && !touched_enemy.is_dead) 
 {

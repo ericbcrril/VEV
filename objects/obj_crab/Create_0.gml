@@ -17,11 +17,11 @@ pause_previous_image_speed = 1;
 // Misma funcion de deteccion de colisiones que usa el jugador
 find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pushable, _require_climbable)
 {
-    var _collision_count = instance_number(collision_object);
+    var _collision_count = instance_number(obj_collision);
 
     for (var _i = 0; _i < _collision_count; _i++)
     {
-        var _candidate = instance_find(collision_object, _i);
+        var _candidate = instance_find(obj_collision, _i);
         if (_require_blocking && !_candidate.blocks_movement) continue;
         if (_require_pushable && !_candidate.can_push) continue;
         if (_require_climbable && !_candidate.can_climb) continue;

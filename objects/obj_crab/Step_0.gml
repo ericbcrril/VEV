@@ -32,11 +32,11 @@ if (grounded)
         ? bbox_right + motion_tuning.walk_speed
         : bbox_left - motion_tuning.walk_speed;
     var _ground_ahead = noone;
-    var _collision_count = instance_number(collision_object);
+    var _collision_count = instance_number(obj_collision);
 
     for (var _i = 0; _i < _collision_count; _i++)
     {
-        var _candidate = instance_find(collision_object, _i);
+        var _candidate = instance_find(obj_collision, _i);
         if (!_candidate.blocks_movement) continue;
 
         if (collision_point(_edge_check_x, bbox_bottom + 1, _candidate, false, true) != noone)
@@ -63,11 +63,11 @@ while (_horizontal_remaining > 0)
 {
     var _horizontal_step = min(_horizontal_remaining, 1) * _horizontal_direction;
     var _horizontal_collision = noone;
-    var _horizontal_collision_count = instance_number(collision_object);
+    var _horizontal_collision_count = instance_number(obj_collision);
 
     for (var _i = 0; _i < _horizontal_collision_count; _i++)
     {
-        var _candidate = instance_find(collision_object, _i);
+        var _candidate = instance_find(obj_collision, _i);
         if (!_candidate.blocks_movement || _candidate.one_way) continue;
         if (bbox_bottom <= _candidate.bbox_top || bbox_top >= _candidate.bbox_bottom)
         {
@@ -118,11 +118,11 @@ while (_vertical_remaining > 0)
 {
     var _vertical_step = min(_vertical_remaining, 1) * _vertical_direction;
     var _vertical_platform = noone;
-    var _vertical_collision_count = instance_number(collision_object);
+    var _vertical_collision_count = instance_number(obj_collision);
 
     for (var _i = 0; _i < _vertical_collision_count; _i++)
     {
-        var _candidate = instance_find(collision_object, _i);
+        var _candidate = instance_find(obj_collision, _i);
 		
         if (!_candidate.blocks_movement) continue;
 
