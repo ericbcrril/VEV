@@ -1,13 +1,13 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_1",
+  "%Name":"Crab",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":7,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_1",
+  "name":"Crab",
   "overriddenProperties":[],
   "parent":{
     "name":"Enemies",
@@ -32,12 +32,9 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"Sprite11",
-    "path":"sprites/Sprite11/Sprite11.yy",
+    "name":"spr_crab_walk",
+    "path":"sprites/spr_crab_walk/spr_crab_walk.yy",
   },
-  "spriteMaskId":{
-    "name":"Sprite11",
-    "path":"sprites/Sprite11/Sprite11.yy",
-  },
+  "spriteMaskId":null,
   "visible":true,
 }

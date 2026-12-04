@@ -518,14 +518,14 @@ if (facing != 0) {
 
 //===================================================================
 //Detonar Enemigos
-var touched_enemy = instance_place(x, y, enemy_1);
+var touched_enemy = instance_place(x, y, Crab);
 
 if (touched_enemy != noone && !touched_enemy.is_dead) 
 {
     if (move_y > 0 && bbox_bottom <= touched_enemy.bbox_top + 12) 
     {
         touched_enemy.is_dead = true;
-        touched_enemy.sprite_index = Enemy1Dead;
+        touched_enemy.sprite_index = spr_crab_dead;
         
         move_y = motion_tuning.jump_speed * 0.7;
         motion_state = "jumping";

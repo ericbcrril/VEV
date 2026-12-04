@@ -1,7 +1,7 @@
 // Valores de ajuste de movimiento del enemigo
 motion_tuning =
 {
-    walk_speed: 1.2,
+    walk_speed: 0.5,
     gravity_fall: 0.65,
     terminal_velocity: 8
 };
