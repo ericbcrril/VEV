@@ -12,12 +12,12 @@ motion_tuning = {
     gravity_rise: 0.48,
     gravity_fall: 0.65,
     terminal_velocity: 8, // Velocidad máxima de caída
-    jump_speed: -9.2, // Velocidad inicial del salto
+    jump_speed: -7, // Velocidad inicial del salto
     jump_cut: 0.50, // Factor de reducción de velocidad al soltar el salto
     coyote_frames: 6, // Frames de tiempo para permitir saltos en el aire
     jump_buffer_frames: 5,
     drop_through_frames: 8,
-    max_air_jumps: 1,
+    max_air_jumps: 0,
     stair_climb_speed: 2,
     push_strength: 5,
     push_quantum: 0.2 // Cantidad de movimiento que se acumula antes de empujar un objeto
@@ -52,10 +52,10 @@ push_accumulator_direction = 0;
 is_pushing = false;
 
 find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pushable, _require_climbable) {
-    var _collision_count = instance_number(collision_object);
+    var _collision_count = instance_number(obj_collision);
 
     for (var _i = 0; _i < _collision_count; _i++) {
-        var _candidate = instance_find(collision_object, _i);
+        var _candidate = instance_find(obj_collision, _i);
         if (_require_blocking && !_candidate.blocks_movement) continue;
         if (_require_pushable && !_candidate.can_push) continue;
         if (_require_climbable && !_candidate.can_climb) continue;
@@ -66,3 +66,5 @@ find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pus
 };
 
 is_dead = false;
+
+global.total_coins = 0;

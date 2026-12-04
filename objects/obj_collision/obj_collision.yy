@@ -1,12 +1,12 @@
 {
   "$GMObject":"",
-  "%Name":"collision_object",
+  "%Name":"obj_collision",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"collision_object",
+  "name":"obj_collision",
   "overriddenProperties":[],
   "parent":{
     "name":"Collisions",
