@@ -518,7 +518,7 @@ if (facing != 0) {
 
 //===================================================================
 //Detonar Enemigos
-var touched_enemy = instance_place(x, y, Crab);
+var touched_enemy = instance_place(x, y, crab);
 
 if (touched_enemy != noone && !touched_enemy.is_dead) 
 {
