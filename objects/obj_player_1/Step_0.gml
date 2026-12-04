@@ -268,7 +268,17 @@ if (_pushable_in_front != noone && _push_requested) {
                     var _movement_blocked = false;
                     for (var _collision_index = 0; _collision_index < _collision_count; _collision_index++) {
                         var _candidate = instance_find(obj_collision, _collision_index);
-                        if (_candidate == id || !_candidate.blocks_movement) continue;
+                        if (!_candidate.blocks_movement) continue;
+
+                        var _candidate_in_chain = false;
+                        for (var _chain_index = 0; _chain_index < array_length(_chain_ids); _chain_index++) {
+                            if (_candidate == _chain_ids[_chain_index]) {
+                                _candidate_in_chain = true;
+                                break;
+                            }
+                        }
+                        if (_candidate_in_chain) continue;
+
                         if (place_meeting(_check_x, y, _candidate)) {
                             _movement_blocked = true;
                             break;

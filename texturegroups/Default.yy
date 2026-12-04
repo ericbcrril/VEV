@@ -1,0 +1,17 @@
+{
+  "$GMTextureGroup":"",
+  "%Name":"Default",
+  "autocrop":true,
+  "border":2,
+  "compressFormat":"bz2",
+  "customOptions":"",
+  "directory":"",
+  "groupParent":null,
+  "isScaled":true,
+  "loadType":"default",
+  "mipsToGenerate":0,
+  "name":"Default",
+  "resourceType":"GMTextureGroup",
+  "resourceVersion":"2.0",
+  "targets":-1,
+}
