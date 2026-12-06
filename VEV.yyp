@@ -11,10 +11,10 @@
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"Objects","folderPath":"folders/Objects.yy","name":"Objects","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Collectibles","folderPath":"folders/Objects/Collectibles.yy","name":"Collectibles","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Collisions","folderPath":"folders/Objects/Collisions.yy","name":"Collisions","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Core","folderPath":"folders/Objects/Core.yy","name":"Core","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Enemies","folderPath":"folders/Objects/Enemies.yy","name":"Enemies","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Collectibles","folderPath":"folders/Objects/Collectibles.yy","name":"Collectibles","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Player","folderPath":"folders/Objects/Player.yy","name":"Player","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Puzzle","folderPath":"folders/Objects/Puzzle.yy","name":"Puzzle","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"UI_HUD","folderPath":"folders/Objects/UI_HUD.yy","name":"UI_HUD","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -69,8 +69,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"rm_wld01_lv01","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},},
     {"roomId":{"name":"rm_graybox","path":"rooms/rm_graybox/rm_graybox.yy",},},
+    {"roomId":{"name":"rm_wld01_lv01","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
