@@ -66,5 +66,3 @@ find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pus
 };
 
 is_dead = false;
-
-global.total_coins = 0;

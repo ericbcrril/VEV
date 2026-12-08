@@ -141,7 +141,7 @@ if (_horizontal != 0) {
             move_x = max(move_x - _horizontal_rate, _target_velocity);
         }
     }
-} else {
+} else { 
     if (_grounded_now) {
         // Si venias corriendo o superabas walk_speed, el frenado sigue siendo progresivo.
         var _using_run_decel = _run_held || abs(move_x) > motion_tuning.walk_speed;
@@ -544,10 +544,14 @@ if (touched_enemy != noone && !touched_enemy.is_dead)
 	
     else
     {
-        is_dead = true;
-        sprite_index = Player1Dead;
-        move_x = 0;
-        move_y = 0;
+		obj_lv_logic.player_life -= 1;
+		move_x = facing * -5;
+        if(obj_lv_logic.player_life == 0){
+			is_dead = true;
+			sprite_index = spr_player_dead;
+			move_x = 0;
+			move_y = 0;
+		}
     }
 }
 //===================================================================
