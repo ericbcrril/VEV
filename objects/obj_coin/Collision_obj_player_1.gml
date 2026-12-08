@@ -1,2 +1,2 @@
 instance_destroy();
-global.total_coins += 1;
+obj_lv_logic.collected_coins += 1;

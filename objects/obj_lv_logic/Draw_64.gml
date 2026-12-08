@@ -4,7 +4,7 @@
  var _center_x = _gui_width * 0.5;
     var _center_y = _gui_height * 0.5;
 	
-	
+	is_paused = global.game_paused;
 	
 if (is_paused) {
    
@@ -27,8 +27,11 @@ if (is_paused) {
 
 if (!is_paused) {
 	
+	draw_text(_gui_width-30, 30 - 16, obj_lv_logic.collected_coins);
+	for( i = 0; i < array_length(lv_word) ; i++){
+		draw_circle(30 + (i*30), 30, 10, 12);
+	}
 	
-	
-	draw_text(_gui_width-30, 30 - 16, global.total_coins);
+	draw_text(30, 60, player_life);
 	
 }
