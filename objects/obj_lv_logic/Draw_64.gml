@@ -27,11 +27,68 @@ if (is_paused) {
 
 if (!is_paused) {
 	
-	draw_text(_gui_width-30, 30 - 16, obj_lv_logic.collected_coins);
+	draw_text(_gui_width-30, 30 - 16, collected_coins);
 	for( i = 0; i < array_length(lv_word) ; i++){
-		draw_circle(30 + (i*30), 30, 10, 12);
+		//draw_circle(30 + (i*30), 30, 10, 12);
+		draw_sprite_ext(spr_ui_word_slot, 0, i = 0 ? 52 : 52 + (i*72), 52 , 1.5, 1.5, 0, c_white, 1);
 	}
 	
-	draw_text(30, 60, player_life);
+	for( j = 0; j < array_length(collected_words) ; j++){
+		//draw_circle(30 + (j*30), _gui_height-60, 10, 12);
+		draw_text(42 + (j*48), 38, collected_words[j]);
+	}
 	
+	//Medidor de salud
+	///draw_text(30, 60, player_life);
+	_life_sprite_sub_image = 0;
+	switch(player_life){
+		case 3:
+			_life_sprite_sub_image = 0;
+		break;
+		case 2:
+			_life_sprite_sub_image = 1;
+		break;
+		case 1:
+			_life_sprite_sub_image = 2;
+		break;
+		case 0:
+			_life_sprite_sub_image = 3;
+		break;
+		default:
+			_life_sprite_sub_image = 0;
+	}
+		draw_sprite_ext(spr_ui_heart, _life_sprite_sub_image, 
+		(array_length(lv_word)+1)*72, 52, 2, 2, 0, c_white, 1);
+	
+}
+
+if (array_length(collected_words) == array_length(lv_word)){
+	
+	if (array_equals(collected_words, lv_word)) {
+	 draw_set_alpha(0.7);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, _gui_width, _gui_height, false);
+
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+    draw_text(_center_x, _center_y + 16, "Nivel completado!");
+
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);	
+	}else {
+	 draw_set_alpha(0.7);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, _gui_width, _gui_height, false);
+
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+    draw_text(_center_x, _center_y + 16, "Mu malo!");
+
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+	}
 }

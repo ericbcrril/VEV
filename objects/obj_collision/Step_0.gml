@@ -8,6 +8,7 @@ vertical_speed = min(vertical_speed + gravity_acceleration, terminal_velocity);
 
 var _direction = sign(vertical_speed);
 var _remaining = abs(vertical_speed);
+var _previous_bottom = bbox_bottom;
 
 // El movimiento en pasos de un pixel evita atravesar colisiones a alta velocidad.
 while (_remaining > 0) {
@@ -18,11 +19,17 @@ while (_remaining > 0) {
     for (var _i = 0; _i < _collision_count; _i++) {
         var _candidate = instance_find(obj_collision, _i);
         if (_candidate == id || !_candidate.blocks_movement) continue;
-        if (!place_meeting(x, y + _step, _candidate)) continue;
 
-        var _can_pass_one_way = _candidate.one_way
-            && (_direction < 0 || bbox_bottom > _candidate.bbox_top);
-        if (_can_pass_one_way) continue;
+        if (_candidate.one_way) {
+            var _crosses_platform_top = _direction > 0
+                && _previous_bottom <= _candidate.bbox_top
+                && bbox_bottom + _step >= _candidate.bbox_top
+                && bbox_right > _candidate.bbox_left
+                && bbox_left < _candidate.bbox_right;
+            if (!_crosses_platform_top) continue;
+        } else if (!place_meeting(x, y + _step, _candidate)) {
+            continue;
+        }
 
         _platform = _candidate;
         break;
