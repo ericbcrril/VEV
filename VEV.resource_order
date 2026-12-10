@@ -24,8 +24,8 @@
     {"name":"Environment_Props","order":5,"path":"folders/Sprites/Environment_Props.yy",},
     {"name":"UI_HUD","order":4,"path":"folders/Sprites/UI_HUD.yy",},
     {"name":"Tilesets","order":2,"path":"folders/Tilesets.yy",},
-    {"name":"wld1","order":2,"path":"folders/Tilesets/wld1.yy",},
     {"name":"Tiles_Graybox","order":1,"path":"folders/Tilesets/Tiles_Graybox.yy",},
+    {"name":"wld1","order":2,"path":"folders/Tilesets/wld1.yy",},
   ],
   "ResourceOrderSettings":[
     {"name":"obj_bg_control","order":1,"path":"objects/obj_bg_control/obj_bg_control.yy",},

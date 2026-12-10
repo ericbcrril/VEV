@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"spr_rock_sand",
   "bboxMode":0,
-  "bbox_bottom":73,
-  "bbox_left":0,
-  "bbox_right":127,
+  "bbox_bottom":47,
+  "bbox_left":3,
+  "bbox_right":253,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"55561bab-947b-4e34-8f8f-dbfeac30111c","name":"55561bab-947b-4e34-8f8f-dbfeac30111c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"d24c6ee7-35e7-41c7-a3ba-079283c6a989","name":"d24c6ee7-35e7-41c7-a3ba-079283c6a989","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":128,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"7d91edc2-51d8-49a2-b52a-3ad273e7a07a","blendMode":0,"displayName":"default","isLocked":false,"name":"7d91edc2-51d8-49a2-b52a-3ad273e7a07a","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"0e5aa0d6-222e-43a8-9cf2-382ee3084a8e","blendMode":0,"displayName":"default","isLocked":false,"name":"0e5aa0d6-222e-43a8-9cf2-382ee3084a8e","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_rock_sand",
   "nineSlice":null,
@@ -69,13 +69,13 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"55561bab-947b-4e34-8f8f-dbfeac30111c","path":"sprites/spr_rock_sand/spr_rock_sand.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"a2c4863d-39e8-47f7-bbb1-be01a0301e70","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d24c6ee7-35e7-41c7-a3ba-079283c6a989","path":"sprites/spr_rock_sand/spr_rock_sand.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"fda8178c-cf29-4ea7-8b70-3511ec8f8f64","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":64,
+    "xorigin":128,
     "yorigin":64,
   },
   "swatchColours":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":128,
+  "width":256,
 }
