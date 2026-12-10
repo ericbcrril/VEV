@@ -158,7 +158,9 @@ Las funciones principales serán:
 - Aceleración y desaceleración según el estado en suelo o aire.
 - Coyote time y buffer de salto.
 - Corte del salto al soltar la tecla.
-- Escalado mediante superficies marcadas con `can_climb`.
+- Escalado mediante superficies marcadas con `can_climb`; requiere tocarla
+  durante un salto mientras se mantiene W. Una vez sujeto, W/S lo mueven,
+  soltar las teclas no lo suelta y saltar lo libera.
 - Empuje mediante cadenas marcadas con `can_push` y limitadas por peso.
 
 ## Consecuencias
