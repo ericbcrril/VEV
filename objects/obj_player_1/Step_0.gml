@@ -448,7 +448,7 @@ if (!_jump_started && !_drop_requested && _was_grounded && move_y == 0) {
 
 // Convierte el estado fisico calculado en el estado animado del jugador.
 if (_climbing_stairs && !grounded) {
-    motion_state = (_up || _down) ? "walking" : "idle";
+    motion_state = (_up || _down) ? "climb" : "climb";
 } else if (is_pushing) {
     motion_state = "pushing";
 } else if (grounded) {
@@ -523,6 +523,11 @@ switch (motion_state) {
     case "respawn":
         _target_sprite = spr_player_idle;
         break;
+		case "climb":
+		
+			_target_sprite = move_y != 0 ?  spr_player_climb : spr_player_climb_1;
+		
+		break;
 }
 
 // Cambiar de estado reinicia el ciclo de animacion desde su primer frame.
@@ -549,16 +554,20 @@ if (facing != 0) {
 }
 
 //===================================================================
-//Detonar Enemigos
-var touched_enemy = instance_place(x, y, obj_crab);
+//Colision Enemigos
+
+trampled_enemies = [obj_crab];
+
+var touched_enemy = instance_place(x, y, trampled_enemies);
 
 if (touched_enemy != noone && !touched_enemy.is_dead) 
 {
     if (move_y > 0 && bbox_bottom <= touched_enemy.bbox_top + 12) 
     {
         touched_enemy.is_dead = true;
-        touched_enemy.sprite_index = spr_crab_dead;
-        
+        touched_enemy.sprite_index = touched_enemy.spr_dead;
+        audio_play_sound(touched_enemy.sfx_dead, 1, false);
+		
 		if(_jump_pressed || _jump_held){
 		        move_y = motion_tuning.jump_speed * 1.2;
 		} else {

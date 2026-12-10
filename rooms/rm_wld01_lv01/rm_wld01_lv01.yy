@@ -96,10 +96,13 @@
           33,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tile_rock_sand","path":"tilesets/tile_rock_sand/tile_rock_sand.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"tiles_1","depth":600,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"tiles_1","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":40,"SerialiseWidth":68,"TileCompressedData":[
-          -1713,-2147483648,1,1,-17,2,-50,-2147483648,1,16,-17,17,-50,-2147483648,1,32,-17,33,-50,-2147483648,
-          1,32,-17,33,-50,-2147483648,1,32,-17,33,-53,-2147483648,-15,33,-53,-2147483648,-15,33,-53,-2147483648,
+          -1209,-2147483648,1,40,-14,41,-54,-2147483648,3,56,57,58,-3,-2147483648,8,0,56,24,-2147483648,57,-2147483648,
+          26,58,-54,-2147483648,2,0,57,-5,-2147483648,6,0,56,24,57,26,58,-55,-2147483648,2,0,57,-7,-2147483648,
+          3,56,57,58,-56,-2147483648,2,0,57,-8,-2147483648,1,57,-57,-2147483648,2,0,57,-8,-2147483648,1,57,-57,
+          -2147483648,2,0,57,-8,-2147483648,1,57,-84,-2147483648,1,1,-17,2,-50,-2147483648,1,16,-17,17,-50,-2147483648,
+          1,32,-17,33,-50,-2147483648,1,32,-17,33,-50,-2147483648,1,32,-17,33,-53,-2147483648,-15,33,-53,-2147483648,
           -15,33,-53,-2147483648,-15,33,-53,-2147483648,-15,33,-53,-2147483648,-15,33,-53,-2147483648,-15,33,-53,
-          -2147483648,-15,33,-53,-2147483648,-15,33,-53,-2147483648,-15,33,-37,-2147483648,
+          -2147483648,-15,33,-53,-2147483648,-15,33,-53,-2147483648,-15,33,-53,-2147483648,-15,33,-37,-2147483648,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tile_rock_sand","path":"tilesets/tile_rock_sand/tile_rock_sand.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"tiles_2","depth":700,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"tiles_2","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":40,"SerialiseWidth":68,"TileCompressedData":[
           -1428,-2147483648,-15,3,1,4,-52,-2147483648,-15,18,1,19,-52,-2147483648,-15,33,1,35,-52,-2147483648,
