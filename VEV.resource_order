@@ -41,7 +41,6 @@
     {"name":"spr_duck_hit","order":2,"path":"sprites/spr_duck_hit/spr_duck_hit.yy",},
     {"name":"spr_env_cloud","order":1,"path":"sprites/spr_env_cloud/spr_env_cloud.yy",},
     {"name":"spr_env_ocean_back_fill","order":2,"path":"sprites/spr_env_ocean_back_fill/spr_env_ocean_back_fill.yy",},
-    {"name":"spr_palm_attak","order":1,"path":"sprites/spr_palm_attak/spr_palm_attak.yy",},
     {"name":"spr_palm_dead_0","order":2,"path":"sprites/spr_palm_dead_0/spr_palm_dead_0.yy",},
     {"name":"spr_player_attak","order":10,"path":"sprites/spr_player_attak/spr_player_attak.yy",},
     {"name":"spr_player_climb_1","order":9,"path":"sprites/spr_player_climb_1/spr_player_climb_1.yy",},
