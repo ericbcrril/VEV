@@ -480,7 +480,6 @@ switch (motion_state) {
             _target_sprite = spr_player_run;
         } else {
             _target_sprite = spr_player_walk;
-
         }
         break;
     case "braking":
@@ -535,23 +534,23 @@ if (touched_enemy != noone && !touched_enemy.is_dead)
     if (move_y > 0 && bbox_bottom <= touched_enemy.bbox_top + 12) 
     {
         touched_enemy.is_dead = true;
-        touched_enemy.sprite_index = spr_crab_dead;
+        touched_enemy.sprite_index = touched_enemy.spr_dead;
+        touched_enemy.image_index = 0;
         
         move_y = motion_tuning.jump_speed * 0.7;
         motion_state = "jumping";
         air_jumps_left = motion_tuning.max_air_jumps;
     }
-	
     else
     {
-		obj_lv_logic.player_life -= 1;
-		move_x = facing * -5;
-        if(obj_lv_logic.player_life == 0){
-			is_dead = true;
-			sprite_index = spr_player_dead;
-			move_x = 0;
-			move_y = 0;
-		}
+        obj_lv_logic.player_life -= 1;
+        move_x = facing * -5;
+        if (obj_lv_logic.player_life == 0) {
+            is_dead = true;
+            sprite_index = spr_player_dead;
+            move_x = 0;
+            move_y = 0;
+        }
     }
 }
 //===================================================================

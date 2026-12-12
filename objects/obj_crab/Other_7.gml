@@ -1,4 +1,4 @@
-if (sprite_index == spr_crab_dead) 
+if (sprite_index == spr_dead) 
 {
     instance_destroy();
 }
