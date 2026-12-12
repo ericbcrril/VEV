@@ -3,6 +3,14 @@ if (owner_id == noone || !instance_exists(owner_id)) {
     exit;
 }
 
+var _hitbox_offset = owner_id.motion_tuning.special_attack_hitbox_offset;
+if (owner_id.facing > 0) {
+    x = owner_id.bbox_right + _hitbox_offset + hitbox_width * 0.5;
+} else {
+    x = owner_id.bbox_left - _hitbox_offset - hitbox_width * 0.5;
+}
+y = (owner_id.bbox_top + owner_id.bbox_bottom) * 0.5;
+
 if (!is_active) {
     if (activation_timer < appear_delay_frames) {
         activation_timer += 1;
