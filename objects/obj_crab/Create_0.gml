@@ -16,6 +16,10 @@ grounded = false;
 facing = -1; // -1 = izquierda, 1 = derecha
 is_dead = false;
 pause_previous_image_speed = 1;
+//Efectos de sonido
+sfx_dead = sfx_crab_dead;
+//Sprites
+spr_dead = spr_crab_dead;
 
 // Sprites según el tipo de cangrejo (is_blue ya viene de Definición de Variables)
 spr_walk = is_blue ? spr_crab_blue_walk : spr_crab_walk;

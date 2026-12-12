@@ -49,6 +49,10 @@ var _was_grounded = grounded;
 // Detecta si el jugador esta sobre una plataforma que puede ser escalada.
 var _on_stairs = find_collision_at(x, y, false, false, true) != noone;
 on_stairs = _on_stairs;
+if (!_on_stairs) {
+    climb_attached = false;
+    climb_detached = false;
+}
 
 // Temporizador que permite atravesar plataformas de un solo sentido.
 if (drop_through_timer > 0) drop_through_timer -= 1;
@@ -85,8 +89,9 @@ if (_drop_requested) {
     jump_buffer_timer = 0;
     grounded = false;
     y += 1;
-} else if (jump_buffer_timer > 0 && (_was_grounded || coyote_timer > 0)) {
-    move_y = motion_tuning.jump_speed;
+} else if (jump_buffer_timer > 0
+    && (_was_grounded || coyote_timer > 0 || climb_attached)) {
+	move_y = motion_tuning.jump_speed-abs(move_x/4);
     air_action = "jump";
     jump_release_speed = move_y * motion_tuning.jump_cut;
     jump_buffer_timer = 0;
@@ -102,10 +107,21 @@ if (_drop_requested) {
     grounded = false;
     _jump_started = true;
 }
+if (_jump_started && climb_attached) {
+    climb_attached = false;
+    climb_detached = true;
+}
+if (_on_stairs && _up && air_action != "" && !_jump_started && !climb_detached) {
+    climb_attached = true;
+}
 
-// Las escaleras reemplazan la gravedad vertical y permiten subir o bajar
-// mientras no haya iniciado un salto o una caida atravesando una plataforma.
-var _climbing_stairs = _on_stairs && !_jump_started && !_drop_requested;
+// Para sujetarse hay que tocar la superficie durante un salto y mantener W.
+// Una vez sujeto, W/S controlan el movimiento y soltar las teclas no lo suelta.
+var _climbing_stairs = _on_stairs
+    && climb_attached
+    && !climb_detached
+    && !_jump_started
+    && !_drop_requested;
 if (_climbing_stairs) {
     move_y = (_down - _up) * motion_tuning.stair_climb_speed;
     air_action = "";
@@ -391,7 +407,7 @@ while (_vertical_remaining > 0) {
         var _passes_one_way = _vertical_candidate.one_way
             && (_vertical_direction < 0
                 || drop_through_timer > 0
-                || _previous_top >= _vertical_candidate.bbox_bottom);
+                || _previous_bottom > _vertical_candidate.bbox_top);
         if (_passes_one_way) continue;
 
         if (place_meeting(x, y + _vertical_step, _vertical_candidate)) {
@@ -432,7 +448,7 @@ if (!_jump_started && !_drop_requested && _was_grounded && move_y == 0) {
 
 // Convierte el estado fisico calculado en el estado animado del jugador.
 if (_climbing_stairs && !grounded) {
-    motion_state = (_up || _down) ? "walking" : "idle";
+    motion_state = (_up || _down) ? "climb" : "climb";
 } else if (is_pushing) {
     motion_state = "pushing";
 } else if (grounded) {
@@ -467,6 +483,7 @@ if (y > room_height + 64) {
 
 // Selecciona el sprite que corresponde al estado actual.
 var _target_sprite = sprite_index;
+var _push_timer = 0;
 
 switch (motion_state) {
     case "idle":
@@ -476,7 +493,7 @@ switch (motion_state) {
         _target_sprite = spr_player_walk;
         break;
     case "running":
-        if (move_x == motion_tuning.run_speed || move_x == -motion_tuning.run_speed) {
+        if (move_x == abs(motion_tuning.run_speed)) {
             _target_sprite = spr_player_run;
         } else {
             _target_sprite = spr_player_walk;
@@ -486,7 +503,12 @@ switch (motion_state) {
         _target_sprite = spr_player_brake;
         break;
     case "pushing":
-        _target_sprite = spr_player_brake;
+		_target_sprite = spr_player_push;
+		_push_timer ++;
+		if(_push_timer >= 2000){
+		image_index = 1;
+		image_speed = 0;
+		}
         break;
     case "jump":
         _target_sprite = spr_player_jump;
@@ -500,6 +522,11 @@ switch (motion_state) {
     case "respawn":
         _target_sprite = spr_player_idle;
         break;
+		case "climb":
+		
+			_target_sprite = move_y != 0 ?  spr_player_climb : spr_player_climb_1;
+		
+		break;
 }
 
 // Cambiar de estado reinicia el ciclo de animacion desde su primer frame.
@@ -522,12 +549,15 @@ if (motion_state == "falling") {
 
 // facing cambia la escala horizontal sin alterar el ancho visual absoluto.
 if (facing != 0) {
-    image_xscale = -facing * abs(image_xscale);
+    image_xscale = +facing * abs(image_xscale);
 }
 
 //===================================================================
-//Detonar Enemigos
-var touched_enemy = instance_place(x, y, obj_crab);
+//Colision Enemigos
+
+trampled_enemies = [obj_crab];
+
+var touched_enemy = instance_place(x, y, trampled_enemies);
 
 if (touched_enemy != noone && !touched_enemy.is_dead) 
 {
@@ -536,8 +566,14 @@ if (touched_enemy != noone && !touched_enemy.is_dead)
         touched_enemy.is_dead = true;
         touched_enemy.sprite_index = touched_enemy.spr_dead;
         touched_enemy.image_index = 0;
-        
         move_y = motion_tuning.jump_speed * 0.7;
+        audio_play_sound(touched_enemy.sfx_dead, 1, false);
+		
+		if(_jump_pressed || _jump_held){
+		        move_y = motion_tuning.jump_speed * 1.2;
+		} else {
+		        move_y = motion_tuning.jump_speed * .7;
+		}
         motion_state = "jumping";
         air_jumps_left = motion_tuning.max_air_jumps;
     }
@@ -551,6 +587,16 @@ if (touched_enemy != noone && !touched_enemy.is_dead)
             move_x = 0;
             move_y = 0;
         }
+		obj_lv_logic.player_life -= 1;
+		move_x = facing * -5;
+		move_y =  (_jump_held||_jump_pressed)? 0:-15;
+        if(obj_lv_logic.player_life == 0){
+			mask_index = spr_player_dead;
+			is_dead = true;
+			sprite_index = spr_player_dead;
+			move_x = 0;
+			move_y = 0;
+		}
     }
 }
 //===================================================================

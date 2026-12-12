@@ -2,24 +2,24 @@
   "$GMSprite":"v2",
   "%Name":"spr_player_fall",
   "bboxMode":0,
-  "bbox_bottom":36,
-  "bbox_left":16,
-  "bbox_right":31,
-  "bbox_top":15,
+  "bbox_bottom":43,
+  "bbox_left":2,
+  "bbox_right":41,
+  "bbox_top":1,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"8d5ae285-2853-4f0e-8adc-f6c722af950c","name":"8d5ae285-2853-4f0e-8adc-f6c722af950c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"daafde8f-9c7f-40fe-92b1-add9f73f8421","name":"daafde8f-9c7f-40fe-92b1-add9f73f8421","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":48,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"1d7518e5-a0f1-4763-b658-ca585f62da39","blendMode":0,"displayName":"default","isLocked":false,"name":"1d7518e5-a0f1-4763-b658-ca585f62da39","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"b49e4059-3a20-4784-90f6-e94b4b1da820","blendMode":0,"displayName":"default","isLocked":false,"name":"b49e4059-3a20-4784-90f6-e94b4b1da820","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_player_fall",
   "nineSlice":{
@@ -88,8 +88,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8d5ae285-2853-4f0e-8adc-f6c722af950c","path":"sprites/spr_player_fall/spr_player_fall.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"d28412fe-7b52-4eb9-b140-46d9d22f8908","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"daafde8f-9c7f-40fe-92b1-add9f73f8421","path":"sprites/spr_player_fall/spr_player_fall.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"7279478a-088b-4dce-b33a-cc9259bf7185","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

@@ -27,7 +27,7 @@
   "physicsStartAwake":true,
   "properties":[
     {"$GMObjectProperty":"v2","%Name":"lv_word","filters":[],"listItems":[],"multiselect":false,"name":"lv_word","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"[\"M\",\"A\",\"R\",\"E\",\"A\"]","varType":4,},
-    {"$GMObjectProperty":"v2","%Name":"collected_word","filters":[],"listItems":[],"multiselect":false,"name":"collected_word","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"","varType":6,},
+    {"$GMObjectProperty":"v2","%Name":"collected_words","filters":[],"listItems":[],"multiselect":false,"name":"collected_words","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"[]","varType":4,},
     {"$GMObjectProperty":"v2","%Name":"time_ms","filters":[],"listItems":[],"multiselect":false,"name":"time_ms","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"collected_coins","filters":[],"listItems":[],"multiselect":false,"name":"collected_coins","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"player_life","filters":[],"listItems":[],"multiselect":false,"name":"player_life","rangeEnabled":false,"rangeMax":5.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"3","varType":1,},
