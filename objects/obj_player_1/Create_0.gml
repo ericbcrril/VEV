@@ -20,7 +20,8 @@ motion_tuning = {
     max_air_jumps: 0,
     stair_climb_speed: 2,
     push_strength: 5,
-    push_quantum: 0.2 // Cantidad de movimiento que se acumula antes de empujar un objeto
+    push_quantum: 0.2, // Cantidad de movimiento que se acumula antes de empujar un objeto
+    special_attack_hitbox_offset: 0, // Separacion frente al jugador
 };
 
 // Estado inicial del jugador y variables persistentes entre pasos.
@@ -52,6 +53,7 @@ push_chain_clear = false;
 push_accumulator = 0;
 push_accumulator_direction = 0;
 is_pushing = false;
+is_attacking = false;
 
 find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pushable, _require_climbable) {
     var _collision_count = instance_number(obj_collision);
@@ -65,6 +67,15 @@ find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pus
     }
 
     return noone;
+};
+
+kill_enemy = function(_enemy) {
+    if (_enemy == noone || _enemy.is_dead) return;
+
+    _enemy.is_dead = true;
+    _enemy.sprite_index = _enemy.spr_dead;
+    _enemy.image_index = 0;
+    audio_play_sound(_enemy.sfx_dead, 1, false);
 };
 
 is_dead = false;
