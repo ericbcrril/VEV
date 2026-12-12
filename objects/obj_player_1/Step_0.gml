@@ -566,12 +566,10 @@ if (special_ability_pressed) {
     image_index = 0;
     image_speed = 1;
 
-    var _hitbox_width = motion_tuning.special_attack_hitbox_width;
-    var _hitbox_height = motion_tuning.special_attack_hitbox_height;
     var _hitbox_offset = motion_tuning.special_attack_hitbox_offset;
     var _hitbox_x = facing > 0
-        ? bbox_right + _hitbox_offset + _hitbox_width * 0.5
-        : bbox_left - _hitbox_offset - _hitbox_width * 0.5;
+        ? bbox_right + _hitbox_offset
+        : bbox_left - _hitbox_offset;
     var _hitbox_y = (bbox_top + bbox_bottom) * 0.5;
     var _hitbox = instance_create_depth(
         _hitbox_x,
@@ -581,10 +579,9 @@ if (special_ability_pressed) {
     );
 
     _hitbox.owner_id = id;
-    _hitbox.hitbox_width = _hitbox_width;
-    _hitbox.hitbox_height = _hitbox_height;
-    _hitbox.appear_delay_frames = motion_tuning.special_attack_hitbox_appear_delay;
-    _hitbox.active_duration_frames = motion_tuning.special_attack_hitbox_duration;
+    _hitbox.x = facing > 0
+        ? bbox_right + _hitbox_offset + _hitbox.hitbox_width * 0.5
+        : bbox_left - _hitbox_offset - _hitbox.hitbox_width * 0.5;
 }
 
 var touched_enemy = instance_place(x, y, trampled_enemies);

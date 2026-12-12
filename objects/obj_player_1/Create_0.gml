@@ -21,11 +21,7 @@ motion_tuning = {
     stair_climb_speed: 2,
     push_strength: 5,
     push_quantum: 0.2, // Cantidad de movimiento que se acumula antes de empujar un objeto
-    special_attack_hitbox_width: 24, // Ancho del area de golpe
-    special_attack_hitbox_height: 12, // Alto del area de golpe
     special_attack_hitbox_offset: 0, // Separacion frente al jugador
-    special_attack_hitbox_appear_delay: 8, // Frames antes de activar
-    special_attack_hitbox_duration: 8 // Frames activos antes de desaparecer
 };
 
 // Estado inicial del jugador y variables persistentes entre pasos.
