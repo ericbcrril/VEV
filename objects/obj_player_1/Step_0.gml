@@ -600,7 +600,7 @@ if (touched_enemy != noone && !touched_enemy.is_dead)
         motion_state = "jumping";
         air_jumps_left = motion_tuning.max_air_jumps;
     }
-	
+
     else
     {
 		obj_lv_logic.player_life -= 1;

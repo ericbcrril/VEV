@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"crab",
-    "path":"folders/Sprites/Enemies/crab.yy",
+    "name":"red",
+    "path":"folders/Sprites/Enemies/crab/red.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
