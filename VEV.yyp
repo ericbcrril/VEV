@@ -47,6 +47,7 @@
   },
   "name":"VEV",
   "resources":[
+    {"id":{"name":"obj_attack_hitbox","path":"objects/obj_attack_hitbox/obj_attack_hitbox.yy",},},
     {"id":{"name":"obj_bg_control","path":"objects/obj_bg_control/obj_bg_control.yy",},},
     {"id":{"name":"obj_coin","path":"objects/obj_coin/obj_coin.yy",},},
     {"id":{"name":"obj_collision","path":"objects/obj_collision/obj_collision.yy",},},
@@ -74,6 +75,7 @@
     {"id":{"name":"spr_palm_dead_0","path":"sprites/spr_palm_dead_0/spr_palm_dead_0.yy",},},
     {"id":{"name":"spr_palm_idle","path":"sprites/spr_palm_idle/spr_palm_idle.yy",},},
     {"id":{"name":"spr_palm_projectile","path":"sprites/spr_palm_projectile/spr_palm_projectile.yy",},},
+    {"id":{"name":"spr_player_attak","path":"sprites/spr_player_attak/spr_player_attak.yy",},},
     {"id":{"name":"spr_player_brake","path":"sprites/spr_player_brake/spr_player_brake.yy",},},
     {"id":{"name":"spr_player_climb_1","path":"sprites/spr_player_climb_1/spr_player_climb_1.yy",},},
     {"id":{"name":"spr_player_climb","path":"sprites/spr_player_climb/spr_player_climb.yy",},},

@@ -28,6 +28,7 @@
     {"name":"wld1","order":2,"path":"folders/Tilesets/wld1.yy",},
   ],
   "ResourceOrderSettings":[
+    {"name":"obj_attack_hitbox","order":2,"path":"objects/obj_attack_hitbox/obj_attack_hitbox.yy",},
     {"name":"obj_bg_control","order":1,"path":"objects/obj_bg_control/obj_bg_control.yy",},
     {"name":"obj_word","order":1,"path":"objects/obj_word/obj_word.yy",},
     {"name":"rm_wld01_lv01","order":1,"path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},
@@ -42,6 +43,7 @@
     {"name":"spr_env_ocean_back_fill","order":2,"path":"sprites/spr_env_ocean_back_fill/spr_env_ocean_back_fill.yy",},
     {"name":"spr_palm_attak","order":1,"path":"sprites/spr_palm_attak/spr_palm_attak.yy",},
     {"name":"spr_palm_dead_0","order":2,"path":"sprites/spr_palm_dead_0/spr_palm_dead_0.yy",},
+    {"name":"spr_player_attak","order":10,"path":"sprites/spr_player_attak/spr_player_attak.yy",},
     {"name":"spr_player_climb_1","order":9,"path":"sprites/spr_player_climb_1/spr_player_climb_1.yy",},
     {"name":"spr_player_climb","order":7,"path":"sprites/spr_player_climb/spr_player_climb.yy",},
     {"name":"spr_player_double_jump","order":1,"path":"sprites/spr_player_double_jump/spr_player_double_jump.yy",},

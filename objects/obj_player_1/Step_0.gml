@@ -481,71 +481,73 @@ if (y > room_height + 64) {
     motion_state = "respawn";
 }
 
-// Selecciona el sprite que corresponde al estado actual.
-var _target_sprite = sprite_index;
-var _push_timer = 0;
+if (!is_attacking) {
+    // Selecciona el sprite que corresponde al estado actual.
+    var _target_sprite = sprite_index;
+    var _push_timer = 0;
 
-switch (motion_state) {
-    case "idle":
-        _target_sprite = spr_player_idle;
-        break;
-    case "walking":
-        _target_sprite = spr_player_walk;
-        break;
-    case "running":
-        if (move_x == abs(motion_tuning.run_speed)) {
-            _target_sprite = spr_player_run;
-        } else {
+    switch (motion_state) {
+        case "idle":
+            _target_sprite = spr_player_idle;
+            break;
+        case "walking":
             _target_sprite = spr_player_walk;
+            break;
+        case "running":
+            if (move_x == abs(motion_tuning.run_speed)) {
+                _target_sprite = spr_player_run;
+            } else {
+                _target_sprite = spr_player_walk;
 
-        }
-        break;
-    case "braking":
-        _target_sprite = spr_player_brake;
-        break;
-    case "pushing":
-		_target_sprite = spr_player_push;
-		_push_timer ++;
-		if(_push_timer >= 2000){
-		image_index = 1;
-		image_speed = 0;
-		}
-        break;
-    case "jump":
-        _target_sprite = spr_player_jump;
-        break;
-    case "double_jump":
-        _target_sprite = spr_player_double_jump;
-        break;
-    case "falling":
-        _target_sprite = spr_player_fall;
-        break;
-    case "respawn":
-        _target_sprite = spr_player_idle;
-        break;
-		case "climb":
-		
-			_target_sprite = move_y != 0 ?  spr_player_climb : spr_player_climb_1;
-		
-		break;
-}
+            }
+            break;
+        case "braking":
+            _target_sprite = spr_player_brake;
+            break;
+        case "pushing":
+            _target_sprite = spr_player_push;
+            _push_timer ++;
+            if(_push_timer >= 2000){
+            image_index = 1;
+            image_speed = 0;
+            }
+            break;
+        case "jump":
+            _target_sprite = spr_player_jump;
+            break;
+        case "double_jump":
+            _target_sprite = spr_player_double_jump;
+            break;
+        case "falling":
+            _target_sprite = spr_player_fall;
+            break;
+        case "respawn":
+            _target_sprite = spr_player_idle;
+            break;
+            case "climb":
 
-// Cambiar de estado reinicia el ciclo de animacion desde su primer frame.
-if (sprite_index != _target_sprite) {
-    sprite_index = _target_sprite;
-    image_index = 0;
-    image_speed = 1;
-}
+                _target_sprite = move_y != 0 ?  spr_player_climb : spr_player_climb_1;
 
-// El sprite de caida permanece en su ultimo frame sin repetir la animacion.
-if (motion_state == "falling") {
-    var _frames_this_step = image_speed * sprite_get_speed(sprite_index) / game_get_speed(gamespeed_fps);
-    if (image_index + _frames_this_step >= image_number) {
-        image_index = image_number - 1;
-        image_speed = 0;
+            break;
     }
-} else {
-    image_speed = 1;
+
+    // Cambiar de estado reinicia el ciclo de animacion desde su primer frame.
+    if (sprite_index != _target_sprite) {
+        sprite_index = _target_sprite;
+        image_index = 0;
+        image_speed = 1;
+    }
+
+    // El sprite de caida permanece en su ultimo frame sin repetir la animacion.
+    if (motion_state == "falling") {
+        var _frames_this_step = image_speed * sprite_get_speed(sprite_index) / game_get_speed(gamespeed_fps);
+        if (image_index + _frames_this_step >= image_number) {
+            image_index = image_number - 1;
+            image_speed = 0;
+        }
+    } else {
+        image_speed = 1;
+    }
 }
 
 // facing cambia la escala horizontal sin alterar el ancho visual absoluto.
@@ -558,15 +560,40 @@ if (facing != 0) {
 
 trampled_enemies = [obj_crab];
 
+if (special_ability_pressed) {
+    is_attacking = true;
+    sprite_index = spr_player_attak;
+    image_index = 0;
+    image_speed = 1;
+
+    var _hitbox_width = motion_tuning.special_attack_hitbox_width;
+    var _hitbox_height = motion_tuning.special_attack_hitbox_height;
+    var _hitbox_offset = motion_tuning.special_attack_hitbox_offset;
+    var _hitbox_x = facing > 0
+        ? bbox_right + _hitbox_offset + _hitbox_width * 0.5
+        : bbox_left - _hitbox_offset - _hitbox_width * 0.5;
+    var _hitbox_y = (bbox_top + bbox_bottom) * 0.5;
+    var _hitbox = instance_create_depth(
+        _hitbox_x,
+        _hitbox_y,
+        depth - 1,
+        obj_attack_hitbox
+    );
+
+    _hitbox.owner_id = id;
+    _hitbox.hitbox_width = _hitbox_width;
+    _hitbox.hitbox_height = _hitbox_height;
+    _hitbox.appear_delay_frames = motion_tuning.special_attack_hitbox_appear_delay;
+    _hitbox.active_duration_frames = motion_tuning.special_attack_hitbox_duration;
+}
+
 var touched_enemy = instance_place(x, y, trampled_enemies);
 
 if (touched_enemy != noone && !touched_enemy.is_dead) 
 {
     if (move_y > 0 && bbox_bottom <= touched_enemy.bbox_top + 12) 
     {
-        touched_enemy.is_dead = true;
-        touched_enemy.sprite_index = touched_enemy.spr_dead;
-        audio_play_sound(touched_enemy.sfx_dead, 1, false);
+        kill_enemy(touched_enemy);
 		
 		if(_jump_pressed || _jump_held){
 		        move_y = motion_tuning.jump_speed * 1.2;
