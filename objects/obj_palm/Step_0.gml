@@ -39,7 +39,7 @@ if (instance_exists(obj_player_1))
             var spawn_y = y - 10;
 
             // Crear proyectil
-            var proyectil = instance_create_layer(spawn_x, spawn_y, "Instances", obj_palm_projectile);
+            var proyectil = instance_create_layer(spawn_x, spawn_y, "enemies", obj_palm_projectile);
 
             // Ángulo directo hacia el jugador (trayectoria casi recta)
             var angulo = point_direction(spawn_x, spawn_y, jugador.x, jugador.y);

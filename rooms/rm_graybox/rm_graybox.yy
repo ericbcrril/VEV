@@ -24,7 +24,6 @@
     {"name":"inst_3AC9636","path":"rooms/rm_graybox/rm_graybox.yy",},
     {"name":"inst_1DF28692","path":"rooms/rm_graybox/rm_graybox.yy",},
     {"name":"inst_1C10886B","path":"rooms/rm_graybox/rm_graybox.yy",},
-    {"name":"inst_31B72E09","path":"rooms/rm_graybox/rm_graybox.yy",},
     {"name":"inst_797AA605","path":"rooms/rm_graybox/rm_graybox.yy",},
     {"name":"inst_42044BD1","path":"rooms/rm_graybox/rm_graybox.yy",},
     {"name":"inst_550A0754","path":"rooms/rm_graybox/rm_graybox.yy",},

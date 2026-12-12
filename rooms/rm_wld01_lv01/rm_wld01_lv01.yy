@@ -36,6 +36,7 @@
     {"name":"inst_37DEEF3E","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},
     {"name":"inst_4E30E4B3","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},
     {"name":"inst_AACB53D","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},
+    {"name":"inst_1BBC8D0","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -60,6 +61,7 @@
         {"$GMRInstance":"v4","%Name":"inst_59411072","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_59411072","objectId":{"name":"obj_crab","path":"objects/obj_crab/obj_crab.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_crab","path":"objects/obj_crab/obj_crab.yy",},"propertyId":{"name":"is_blue","path":"objects/obj_crab/obj_crab.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.8,"scaleY":0.8,"x":963.5,"y":252.00003,},
+        {"$GMRInstance":"v4","%Name":"inst_1BBC8D0","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1BBC8D0","objectId":{"name":"obj_palm","path":"objects/obj_palm/obj_palm.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":511.0,"y":296.0,},
       ],"layers":[],"name":"enemies","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"puzzle","depth":300,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_6861AF37","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6861AF37","objectId":{"name":"obj_collision","path":"objects/obj_collision/obj_collision.yy",},"properties":[
