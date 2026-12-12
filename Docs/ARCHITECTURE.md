@@ -88,7 +88,9 @@ Su estado se representa mediante variables locales de instancia:
 - Velocidad maxima de caida.
 - Fuerza de salto y corte de salto.
 - Coyote time y buffer de salto.
-- Velocidad de escaleras.
+- Velocidad de escaleras; para agarrarse debe tocar una superficie escalable
+  durante un salto mientras mantiene W. Una vez sujeto, W/S lo mueven y
+  soltar las teclas no lo suelta; saltar sí.
 - Fuerza y precision de empuje.
 
 ## Flujo de movimiento

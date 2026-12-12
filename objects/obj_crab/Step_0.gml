@@ -61,7 +61,7 @@ if (_overlapping_box != noone)
     if (_blocked_by_wall != noone)
     {
         is_dead = true;
-        sprite_index = spr_crab_dead;
+        sprite_index = spr_dead;
         image_index = 0;
         exit;
     }
@@ -78,7 +78,7 @@ if (_overlapping_box != noone)
         if (find_collision_at(_crab_target_x, y, true, false, false) != noone)
         {
             is_dead = true;
-            sprite_index = spr_crab_dead;
+            sprite_index = spr_dead;
             image_index = 0;
             exit;
         }
@@ -98,8 +98,8 @@ if (!grounded)
     move_y = min(move_y + motion_tuning.gravity_fall, motion_tuning.terminal_velocity);
 }
 
-// 2. Detectar bordes / precipicios (solo cuando esta pisando suelo y no esta siendo empujado)
-if (grounded && !_pushed_by_box)
+// 2. Detectar bordes / precipicios (solo si es rojo, esta pisando suelo y no esta siendo empujado)
+if (!is_blue && grounded && !_pushed_by_box)
 {
     var _edge_check_x = facing > 0
         ? bbox_right + motion_tuning.walk_speed

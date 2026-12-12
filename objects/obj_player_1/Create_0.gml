@@ -12,7 +12,7 @@ motion_tuning = {
     gravity_rise: 0.48,
     gravity_fall: 0.65,
     terminal_velocity: 8, // Velocidad máxima de caída
-    jump_speed: -7, // Velocidad inicial del salto
+    jump_speed: -8, // Velocidad inicial del salto
     jump_cut: 0.50, // Factor de reducción de velocidad al soltar el salto
     coyote_frames: 6, // Frames de tiempo para permitir saltos en el aire
     jump_buffer_frames: 5,
@@ -29,6 +29,8 @@ move_y = 0;
 collision_previous_x = x;
 collision_previous_y = y;
 on_stairs = false;
+climb_attached = false;
+climb_detached = false;
 grounded = false;
 facing = 1; // 1 = derecha, -1 = izquierda
 horizontal_priority = 0;

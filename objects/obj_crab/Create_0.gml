@@ -16,6 +16,16 @@ grounded = false;
 facing = -1; // -1 = izquierda, 1 = derecha
 is_dead = false;
 pause_previous_image_speed = 1;
+//Efectos de sonido
+sfx_dead = sfx_crab_dead;
+//Sprites
+spr_dead = spr_crab_dead;
+
+// Sprites según el tipo de cangrejo (is_blue ya viene de Definición de Variables)
+spr_walk = is_blue ? spr_crab_blue_walk : spr_crab_walk;
+spr_dead = is_blue ? spr_crab_blue_dead : spr_crab_dead;
+
+sprite_index = spr_walk;
 
 // Misma funcion de deteccion de colisiones que usa el jugador
 find_collision_at = function(_check_x, _check_y, _require_blocking, _require_pushable, _require_climbable)
