@@ -1,3 +1,9 @@
+if (!global.is_instance_in_view(id, 64)) {
+    visible = false;
+    exit;
+}
+visible = true;
+
 // Si está muerto, no ejecuta IA ni ataques
 if (muerto)
 {

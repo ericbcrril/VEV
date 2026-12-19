@@ -26,7 +26,7 @@
   "origin":4,
   "parent":{
     "name":"Environment_Props",
-    "path":"folders/Sprites/Environment_Props.yy",
+    "path":"folders/Sprites/Enemies/Environment_Props.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -34,6 +34,8 @@
     {"$GMObjectProperty":"v2","%Name":"can_climb","filters":[],"listItems":[],"multiselect":false,"name":"can_climb","rangeEnabled":false,"rangeMax":1.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"false","varType":3,},
     {"$GMObjectProperty":"v2","%Name":"can_push","filters":[],"listItems":[],"multiselect":false,"name":"can_push","rangeEnabled":false,"rangeMax":1.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"false","varType":3,},
     {"$GMObjectProperty":"v2","%Name":"one_way","filters":[],"listItems":[],"multiselect":false,"name":"one_way","rangeEnabled":false,"rangeMax":1.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"false","varType":3,},
+    {"$GMObjectProperty":"v2","%Name":"visible","filters":[],"listItems":[],"multiselect":false,"name":"visible","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"False","varType":3,},
+    {"$GMObjectProperty":"v2","%Name":"sprite_index","filters":[],"listItems":[],"multiselect":false,"name":"sprite_index","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"Sprite2","varType":4,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
@@ -43,5 +45,5 @@
     "path":"sprites/Sprite2/Sprite2.yy",
   },
   "spriteMaskId":null,
-  "visible":false,
+  "visible":true,
 }

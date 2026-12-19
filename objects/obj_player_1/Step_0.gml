@@ -129,10 +129,13 @@ if (_climbing_stairs) {
 
 // Calcula movimiento horizontal mediante aceleracion y desaceleracion
 // dependiendo de si el jugador esta en suelo o en el aire.
-var _target_speed = _run_held ? motion_tuning.run_speed : motion_tuning.walk_speed;
 var _grounded_now = (_was_grounded || _climbing_stairs)
     && !_jump_started
     && !_drop_requested;
+var _crouching = _grounded_now && _down;
+var _target_speed = _crouching
+    ? motion_tuning.crouch_speed
+    : (_run_held ? motion_tuning.run_speed : motion_tuning.walk_speed);
 var _is_braking = _grounded_now
     && abs(move_x) > 0.1
     && (_horizontal == 0 || sign(move_x) != _horizontal);
@@ -142,7 +145,7 @@ if (_horizontal != 0) {
     var _target_velocity = _horizontal * _target_speed;
 
     if (_grounded_now && move_x != 0 && sign(move_x) != _horizontal) {
-        _horizontal_rate = abs(move_x) > motion_tuning.walk_speed
+		_horizontal_rate = abs(move_x) > motion_tuning.walk_speed
             ? motion_tuning.run_deceleration
             : motion_tuning.ground_deceleration;
         move_x = sign(move_x) * max(0, abs(move_x) - _horizontal_rate);
@@ -331,6 +334,15 @@ if (_pushable_in_front != noone && _push_requested) {
     push_accumulator_direction = 0;
 }
 
+// Cambia la mascara antes de resolver colisiones y conserva el punto de apoyo.
+var _crouch_requested = grounded && _down && !is_pushing;
+var _target_mask = _crouch_requested ? spr_player_crouch : spr_player_idle;
+if (mask_index != _target_mask) {
+    var _previous_bottom = bbox_bottom;
+    mask_index = _target_mask;
+    y += _previous_bottom - bbox_bottom;
+}
+
 // Conserva la posicion anterior antes de resolver colisiones.
 collision_previous_x = x;
 collision_previous_y = y;
@@ -404,16 +416,22 @@ while (_vertical_remaining > 0) {
             continue;
         }
 
-        var _passes_one_way = _vertical_candidate.one_way
-            && (_vertical_direction < 0
-                || drop_through_timer > 0
-                || _previous_bottom > _vertical_candidate.bbox_top);
-        if (_passes_one_way) continue;
+        if (_vertical_candidate.one_way) {
+            if (_vertical_direction < 0 || drop_through_timer > 0) continue;
 
-        if (place_meeting(x, y + _vertical_step, _vertical_candidate)) {
-            _vertical_platform = _vertical_candidate;
-            break;
+            var _crosses_one_way_top = _previous_bottom
+                <= _vertical_candidate.bbox_top
+                && bbox_bottom + _vertical_step
+                    >= _vertical_candidate.bbox_top
+                && bbox_right > _vertical_candidate.bbox_left
+                && bbox_left < _vertical_candidate.bbox_right;
+            if (!_crosses_one_way_top) continue;
+        } else if (!place_meeting(x, y + _vertical_step, _vertical_candidate)) {
+            continue;
         }
+
+        _vertical_platform = _vertical_candidate;
+        break;
     }
 
     if (_vertical_platform != noone) {
@@ -454,7 +472,9 @@ if (_climbing_stairs && !grounded) {
 } else if (grounded) {
     move_y = 0;
     air_action = "";
-    if (_is_braking && abs(move_x) > 0.1) {
+    if (_down) {
+        motion_state = "crouch";
+    } else if (_is_braking && abs(move_x) > 0.1) {
         motion_state = "braking";
     } else if (abs(move_x) > 0.1) {
         motion_state = _run_held ? "running" : "walking";
@@ -500,6 +520,9 @@ if (!is_attacking) {
                 _target_sprite = spr_player_walk;
 
             }
+            break;
+        case "crouch":
+            _target_sprite = spr_player_crouch;
             break;
         case "braking":
             _target_sprite = spr_player_brake;
@@ -558,8 +581,6 @@ if (facing != 0) {
 //===================================================================
 //Colision Enemigos
 
-trampled_enemies = [obj_crab];
-
 if (special_ability_pressed) {
     is_attacking = true;
     sprite_index = spr_player_attak;
@@ -584,35 +605,71 @@ if (special_ability_pressed) {
         : bbox_left - _hitbox_offset - _hitbox.hitbox_width * 0.5;
 }
 
+var trampled_enemies = [obj_crab]; //Enemigos que se pueden eliminar con salto
+var danger_instances = [obj_palm_projectile]; //Objetos que te hacen daño en cualquier direccion
 var touched_enemy = instance_place(x, y, trampled_enemies);
+var touched_danger_instances = instance_place(x, y, danger_instances);
 
-if (touched_enemy != noone && !touched_enemy.is_dead) 
-{
-    if (move_y > 0 && bbox_bottom <= touched_enemy.bbox_top + 12) 
-    {
-        kill_enemy(touched_enemy);
-		
-		if(_jump_pressed || _jump_held){
-		        move_y = motion_tuning.jump_speed * 1.2;
-		} else {
-		        move_y = motion_tuning.jump_speed * .7;
-		}
-        motion_state = "jumping";
-        air_jumps_left = motion_tuning.max_air_jumps;
+if (touched_enemy != noone && !touched_enemy.is_dead ) {
+    if (!motion_tuning.invulnerable) {
+        if (move_y > 0 && bbox_bottom <= touched_enemy.bbox_top + 12) {
+            kill_enemy(touched_enemy);
+            if (_jump_pressed || _jump_held) {
+                move_y = motion_tuning.jump_speed * 1.2;
+            } else {
+                move_y = motion_tuning.jump_speed * .7;
+            }
+            motion_state = "jumping";
+            air_jumps_left = motion_tuning.max_air_jumps;
+        } else if (move_y < 0 && bbox_bottom >= touched_enemy.bbox_top + 12) {
+            motion_tuning.invulnerable = true;
+            obj_lv_logic.player_life -= 1;
+            move_y = (_jump_held || _jump_pressed) ? 0 : +5;
+        } else {
+            motion_tuning.invulnerable = true;
+            obj_lv_logic.player_life -= 1;
+            move_x = facing * -5;
+            move_y = (_jump_held || _jump_pressed) ? 0 : -15;
+        }
+    }
+}
+
+if (touched_danger_instances != noone) {
+    // Reducir salud del jugador
+    motion_tuning.invulnerable = true;
+    obj_lv_logic.player_life -= 1;
+
+    // Calcular dirección contraria al impacto (-1 izquierda, 1 derecha)
+    var _push_dir = sign(x - touched_danger_instances.x);
+    
+    // Si ambos tienen exactamente la misma X (0), empujar según hacia donde mira
+    if (_push_dir == 0) {
+        _push_dir = -facing;
     }
 
-    else
-    {
-		obj_lv_logic.player_life -= 1;
-		move_x = facing * -5;
-		move_y =  (_jump_held||_jump_pressed)? 0:-15;
-        if(obj_lv_logic.player_life == 0){
-			mask_index = spr_player_dead;
-			is_dead = true;
-			sprite_index = spr_player_dead;
-			move_x = 0;
-			move_y = 0;
-		}
+    move_x = _push_dir * 5;
+    move_y = (_jump_held || _jump_pressed) ? 0 : -15;
+
+    // Destruir proyectil (se debe hacer DESPUÉS de leer su .x)
+    instance_destroy(touched_danger_instances);
+}
+
+// Control del tiempo y la transparencia SOLO cuando es invulnerable
+if (motion_tuning.invulnerable) {
+    motion_tuning.invulnerable_time += 1;
+	if (motion_tuning.invulnerable_time <= 10) {
+    sprite_index = spr_player_hit;
+	}
+    // Efecto de parpadeo cada 4 frames
+    if (motion_tuning.invulnerable_time % 4 == 0) {
+        image_alpha = (image_alpha == 1) ? 0.3 : 1;
+    }
+
+    // Al llegar a 60 frames (1 segundo), vuelve a la normalidad
+    if (motion_tuning.invulnerable_time >= 60) {
+        motion_tuning.invulnerable = false;
+        motion_tuning.invulnerable_time = 0;
+        image_alpha = 1;
     }
 }
 //===================================================================
