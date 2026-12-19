@@ -64,7 +64,7 @@ if (!is_paused) {
 
 if (array_length(collected_words) == array_length(lv_word)){
 	
-	if (array_equals(collected_words, lv_word)) {
+	if (level_complete) {
 	 draw_set_alpha(0.7);
     draw_set_color(c_black);
     draw_rectangle(0, 0, _gui_width, _gui_height, false);

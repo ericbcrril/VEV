@@ -28,13 +28,27 @@ if (active_timer >= active_duration_frames) {
     exit;
 }
 
-var _enemy_count = instance_number(obj_crab);
-for (var _enemy_index = 0; _enemy_index < _enemy_count; _enemy_index++) {
-    var _enemy = instance_find(obj_crab, _enemy_index);
-    if (_enemy.is_dead) continue;
-    if (!place_meeting(x, y, _enemy)) continue;
+var instance_killed = [obj_crab, obj_palm, obj_palm_projectile];
+for (var _object_index = 0; _object_index < array_length(instance_killed); _object_index++) {
+    var _enemy_object = instance_killed[_object_index];
+    var _enemy_count = instance_number(_enemy_object);
 
-    owner_id.kill_enemy(_enemy);
+    for (var _enemy_index = 0; _enemy_index < _enemy_count; _enemy_index++) {
+        var _enemy = instance_find(_enemy_object, _enemy_index);
+        if (!place_meeting(x, y, _enemy)) continue;
+
+        var _already_hit = false;
+        for (var _hit_index = 0; _hit_index < array_length(hit_targets); _hit_index++) {
+            if (hit_targets[_hit_index] == _enemy) {
+                _already_hit = true;
+                break;
+            }
+        }
+        if (_already_hit) continue;
+
+        owner_id.attack_enemy(_enemy);
+        array_push(hit_targets, _enemy);
+    }
 }
 
 active_timer += 1;

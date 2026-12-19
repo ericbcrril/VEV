@@ -8,20 +8,9 @@ var _previous_top = bbox_top - (y - collision_previous_y);
 var _previous_bottom = bbox_bottom - (y - collision_previous_y);
 var _is_one_way = other.one_way;
 
-// Las plataformas de un solo sentido solo se pueden pisar desde arriba.
-if (_is_one_way) {
-    if (drop_through_timer > 0
-        || move_y <= 0
-        || _previous_bottom > other.bbox_top
-        || bbox_bottom < other.bbox_top) {
-        exit;
-    }
-
-    y = other.bbox_top - (bbox_bottom - y);
-    move_y = 0;
-    grounded = true;
-    exit;
-}
+// Step_0 resuelve las plataformas one-way por cruce desde arriba.
+// Este evento no debe reposicionar al jugador de forma independiente.
+if (_is_one_way) exit;
 
 // Detecta que lado del objeto solido fue cruzado durante este paso.
 var _crossed_top = move_y > 0

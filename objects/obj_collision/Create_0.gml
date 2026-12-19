@@ -9,11 +9,6 @@ vertical_speed = 0;
 var _base_xorigin = sprite_get_xoffset(sprite_index);
 var _base_yorigin = sprite_get_yoffset(sprite_index);
 
-if (can_climb) {
-    sprite_index = Sprite9;
-} else if (can_push) {
-    sprite_index = Sprite10;
-}
 
 x += (sprite_get_xoffset(sprite_index) - _base_xorigin) * image_xscale;
 y += (sprite_get_yoffset(sprite_index) - _base_yorigin) * image_yscale;

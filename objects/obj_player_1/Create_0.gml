@@ -3,6 +3,7 @@
 motion_tuning = {
     walk_speed: 1,
     run_speed: 3,
+    crouch_speed: 0.5,
     ground_acceleration: 0.12,
     ground_deceleration: 0.16,
     run_acceleration: 0.045,
@@ -22,6 +23,8 @@ motion_tuning = {
     push_strength: 5,
     push_quantum: 0.2, // Cantidad de movimiento que se acumula antes de empujar un objeto
     special_attack_hitbox_offset: 0, // Separacion frente al jugador
+	invulnerable: false,
+	invulnerable_time: 0
 };
 
 // Estado inicial del jugador y variables persistentes entre pasos.
@@ -78,4 +81,41 @@ kill_enemy = function(_enemy) {
     audio_play_sound(_enemy.sfx_dead, 1, false);
 };
 
+attack_enemy = function(_enemy) {
+    if (_enemy == noone) return;
+
+    if (_enemy.object_index == obj_crab) {
+        kill_enemy(_enemy);
+    } else if (_enemy.object_index == obj_palm) {
+        if (_enemy.muerto) return;
+
+        _enemy.hp -= 1;
+        if (_enemy.hp <= 0) {
+            _enemy.muerto = true;
+            _enemy.sprite_index = spr_palm_dead_0;
+            _enemy.image_index = 0;
+            _enemy.image_speed = 1;
+        }
+    } else if (_enemy.object_index == obj_palm_projectile) {
+        _enemy.desvaneciendo = true;
+        _enemy.speed = 0;
+        _enemy.gravity = 0;
+    }
+};
+
 is_dead = false;
+
+global.is_instance_in_view = function(_instance, _padding) {
+    if (_instance == noone || !instance_exists(_instance)) return false;
+
+    var _camera = view_get_camera(0);
+    var _view_left = camera_get_view_x(_camera) - _padding;
+    var _view_top = camera_get_view_y(_camera) - _padding;
+    var _view_right = _view_left + camera_get_view_width(_camera) + _padding * 2;
+    var _view_bottom = _view_top + camera_get_view_height(_camera) + _padding * 2;
+
+    return _instance.bbox_right >= _view_left
+        && _instance.bbox_left <= _view_right
+        && _instance.bbox_bottom >= _view_top
+        && _instance.bbox_top <= _view_bottom;
+};

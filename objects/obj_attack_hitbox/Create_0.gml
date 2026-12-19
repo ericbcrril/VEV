@@ -10,5 +10,6 @@ owner_id = noone;
 activation_timer = 0;
 active_timer = 0;
 is_active = false;
+hit_targets = [];
 
 visible = false;

@@ -1,3 +1,9 @@
+if (!global.is_instance_in_view(id, 64)) {
+    visible = false;
+    exit;
+}
+visible = true;
+
 if (is_dead)
 {
     exit;
