@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"drawWaveSprite",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"drawWaveSprite",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
