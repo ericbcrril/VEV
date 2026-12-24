@@ -21,6 +21,8 @@
     {"$GMFolder":"","%Name":"UI_HUD","folderPath":"folders/Objects/UI_HUD.yy","name":"UI_HUD","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Puzzle","folderPath":"folders/Puzzle.yy","name":"Puzzle","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rooms","folderPath":"folders/Rooms.yy","name":"Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"world01","folderPath":"folders/Rooms/world01.yy","name":"world01","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Main Menu","folderPath":"folders/Rooms/Main Menu.yy","name":"Main Menu","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Scripts","folderPath":"folders/Scripts.yy","name":"Scripts","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sounds","folderPath":"folders/Sounds.yy","name":"Sounds","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Music","folderPath":"folders/Sounds/Music.yy","name":"Music","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -62,6 +64,9 @@
     {"id":{"name":"obj_player_1","path":"objects/obj_player_1/obj_player_1.yy",},},
     {"id":{"name":"obj_word","path":"objects/obj_word/obj_word.yy",},},
     {"id":{"name":"rm_graybox","path":"rooms/rm_graybox/rm_graybox.yy",},},
+    {"id":{"name":"rm_menu_levels","path":"rooms/rm_menu_levels/rm_menu_levels.yy",},},
+    {"id":{"name":"rm_menu_settings","path":"rooms/rm_menu_settings/rm_menu_settings.yy",},},
+    {"id":{"name":"rm_menu_start","path":"rooms/rm_menu_start/rm_menu_start.yy",},},
     {"id":{"name":"rm_wld01_lv01","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},},
     {"id":{"name":"sfx_coin","path":"sounds/sfx_coin/sfx_coin.yy",},},
     {"id":{"name":"sfx_crab_dead","path":"sounds/sfx_crab_dead/sfx_crab_dead.yy",},},
@@ -113,6 +118,9 @@
   "RoomOrderNodes":[
     {"roomId":{"name":"rm_wld01_lv01","path":"rooms/rm_wld01_lv01/rm_wld01_lv01.yy",},},
     {"roomId":{"name":"rm_graybox","path":"rooms/rm_graybox/rm_graybox.yy",},},
+    {"roomId":{"name":"rm_menu_start","path":"rooms/rm_menu_start/rm_menu_start.yy",},},
+    {"roomId":{"name":"rm_menu_settings","path":"rooms/rm_menu_settings/rm_menu_settings.yy",},},
+    {"roomId":{"name":"rm_menu_levels","path":"rooms/rm_menu_levels/rm_menu_levels.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

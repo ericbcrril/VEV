@@ -169,8 +169,8 @@
   ],
   "name":"rm_wld01_lv01",
   "parent":{
-    "name":"Rooms",
-    "path":"folders/Rooms.yy",
+    "name":"world01",
+    "path":"folders/Rooms/world01.yy",
   },
   "parentRoom":null,
   "physicsSettings":{
