@@ -33,10 +33,18 @@ if (!is_paused) {
 		draw_sprite_ext(spr_ui_word_slot, 0, i = 0 ? 52 : 52 + (i*72), 52 , 1.5, 1.5, 0, c_white, 1);
 	}
 	
-	for( j = 0; j < array_length(collected_words) ; j++){
-		//draw_circle(30 + (j*30), _gui_height-60, 10, 12);
-		draw_text(42 + (j*48), 38, collected_words[j]);
-	}
+	for (var j = 0; j < array_length(collected_words); j++) {
+    var _key = string_lower(string(collected_words[j]));
+    var _x = 52 + (j * 72);
+    var _y = 52;
+
+    if (variable_struct_exists(global.alphabet, _key)) {
+        draw_sprite(global.alphabet[$ _key], 0, _x, _y);
+    } else {
+        // Respaldo por si hay un carácter que no está en global.alphabet
+        draw_text(_x, _y, collected_words[j]);
+    }
+}
 	
 	//Medidor de salud
 	///draw_text(30, 60, player_life);
